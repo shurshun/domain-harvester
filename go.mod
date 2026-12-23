@@ -9,7 +9,7 @@ require (
 	github.com/openrdap/rdap v0.10.2
 	github.com/prometheus/client_golang v1.25.0
 	github.com/sirupsen/logrus v1.10.2
-	github.com/urfave/cli/v3 v3.14.0
+	github.com/urfave/cli/v3 v3.16.0
 	golang.org/x/net v0.65.0
 	gopkg.in/yaml.v2 v2.4.0
 	k8s.io/api v0.37.2
