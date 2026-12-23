@@ -24,9 +24,10 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: release-drafter/release-drafter@v7
+      - uses: release-drafter/release-drafter@219950ee989b0cc9e6515de35a006bb6686309b7 # v8.0.0
         with:
           config-name: release_drafter.yml
+          publish: 'false'
           version: ${{ github.event.inputs.version }}
           commitish: ${{ github.event.inputs.branch }}
         env:
