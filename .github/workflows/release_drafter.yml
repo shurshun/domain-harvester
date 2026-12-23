@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - master
+  pull_request:
+    paths:
+      - '.github/release_drafter.yml'
+      - '.github/workflows/release_drafter.yml'
   workflow_dispatch:
     inputs:
       version:
@@ -19,6 +23,7 @@ permissions:
 
 jobs:
   update_release_draft:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -30,5 +35,23 @@ jobs:
           publish: 'false'
           version: ${{ github.event.inputs.version }}
           commitish: ${{ github.event.inputs.branch }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  validate_release_draft:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: release-drafter/release-drafter@219950ee989b0cc9e6515de35a006bb6686309b7 # v8.0.0
+        with:
+          config-name: file:release_drafter.yml
+          dry-run: 'true'
+          publish: 'false'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
