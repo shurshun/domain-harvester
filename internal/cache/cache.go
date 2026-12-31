@@ -224,6 +224,8 @@ func (dc *DomainCache) rebuildDomainCache(ctx context.Context) {
 	uniqDomains := dc.getUniqDomains()
 
 	if len(uniqDomains) == 0 {
+		// An empty merged view is also a new published snapshot.
+		dc.intCache.Update(nil)
 		return
 	}
 
